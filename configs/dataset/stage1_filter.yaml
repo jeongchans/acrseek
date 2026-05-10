@@ -1,0 +1,28 @@
+input:
+  positive_csv: data/raw/anticrisprdb/dataset1.csv
+  negative_fasta: data/raw/phasterdb/prophage_virus.fa
+
+output:
+  positive_experimental_fasta: data/interim/anticrisprdb/experimental_anticrisprdb.fasta
+  positive_experimental_report: data/interim/anticrisprdb/experimental_anticrisprdb_report.json
+  positive_filt: data/processed/stage1/P-filt.fasta
+  negative_filt: data/processed/stage1/N-filt.fasta
+  removed_negative_ids: data/processed/stage1/N-homolog-removed-ids.txt
+  report_json: data/processed/stage1/filter_report.json
+  config_resolved: data/processed/stage1/config_resolved.yaml
+  git_commit_hash: data/processed/stage1/git_commit_hash.txt
+
+params:
+  positive_source_labels:
+    - Verified
+    - Verfied
+    - literature
+  min_len: 30
+  max_len: 350
+  canonical_aa: ACDEFGHIKLMNPQRSTVWY
+  homolog:
+    mmseqs_bin: mmseqs
+    min_seq_id: 0.4
+    coverage: 0.8
+    cov_mode: 1
+    threads: 16

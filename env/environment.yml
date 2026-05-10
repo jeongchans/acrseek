@@ -1,0 +1,15 @@
+# Install: mamba env update -n AcrSeek-G2 -f env/environment.yml
+name: AcrSeek-G2
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.12
+  - snakemake
+  - pandas
+  - biopython
+  - blast
+  - mmseqs2
+  - scikit-learn
+  - pyyaml
+  - umap-learn

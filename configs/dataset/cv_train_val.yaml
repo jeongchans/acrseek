@@ -1,0 +1,13 @@
+input:
+  cv_dir: data/processed/cv
+  metadata_csv: data/raw/anticrisprdb/dataset1.csv
+
+output:
+  cv_dir: data/processed/cv
+  config_resolved: data/processed/cv/train_val/config_resolved.yaml
+  git_commit_hash: data/processed/cv/train_val/git_commit_hash.txt
+
+params:
+  n_folds: 5
+  val_fraction: 0.2
+  seed: 42

@@ -1,0 +1,38 @@
+input:
+  train_fasta: data/processed/cv/S1-Train-Sub.fasta
+  val_fasta: data/processed/cv/S1-Val-Sub.fasta
+  embeddings_pt: data/processed/embeddings/esm2_650m/embeddings.pt
+
+output:
+  run_dir: experiments/metric_learning/runs/smoke_s1_esm2_650m
+
+params:
+  seed: 42
+  device: cuda
+
+  # Model
+  input_dim: 1280
+  proj_dim: 128
+
+  # Optimizer
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+
+  # Loss
+  lambda_triplet: 0.5
+  triplet_margin: 1.0
+  focal_gamma: 2.0
+  focal_alpha: 0.25
+  kappa_init: 5.0
+  c_init: 1.0
+
+  # Mining
+  offline_top_k_multiplier: 10
+
+  # Batch
+  batch_pos: 32
+  batch_neg: 32
+
+  # Training
+  n_epochs: 10
+  val_every: 1

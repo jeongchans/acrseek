@@ -1,0 +1,16 @@
+input:
+  positive_fasta: data/processed/stage2/P40.fasta
+  negative_fasta: data/processed/stage2/N40.fasta
+
+output:
+  embeddings_dir: data/processed/embeddings
+  config_resolved: data/processed/embeddings/config_resolved.yaml
+  git_commit_hash: data/processed/embeddings/git_commit_hash.txt
+
+params:
+  models:
+    - esm1b_650m
+    - esm2_650m
+    - esm2_3b
+  token_budget: 8192
+  device: cuda

@@ -1,0 +1,80 @@
+# Fold-independent HP outer eval (ESM-2 650M)
+# Per-fold HP & threshold frozen from
+#   experiments/metric_learning/runs/hp_search_esm2_650m/S{i}/best_config.yaml
+# Companion to outer_eval_esm2_650m.yaml (shared-HP). Existing run not modified.
+
+input:
+  embeddings_pt: data/processed/embeddings/esm2_650m/embeddings.pt
+
+# Defaults applied to every fold; per-fold params below override HP fields.
+params:
+  seed: 42
+  device: cuda
+  input_dim: 1280
+  weight_decay: 1.0e-4
+  focal_gamma: 2.0
+  focal_alpha: 0.25
+  kappa_init: 5.0
+  c_init: 1.0
+  offline_top_k_multiplier: 10
+  batch_pos: 32
+  batch_neg: 32
+  val_every: 10
+
+# Top-level fallback; unused because every fold supplies its own inner_threshold.
+inner_threshold: 0.63
+
+folds:
+  - train_fasta: data/processed/cv/S1-Train-Sub.fasta
+    val_fasta: data/processed/cv/S1-Val-Sub.fasta
+    test_fasta: data/processed/cv/S1-Test.fasta
+    inner_threshold: 0.387089
+    params:
+      lr: 5.0e-5
+      proj_dim: 64
+      lambda_triplet: 0.7
+      triplet_margin: 1.0
+      n_epochs: 770
+  - train_fasta: data/processed/cv/S2-Train-Sub.fasta
+    val_fasta: data/processed/cv/S2-Val-Sub.fasta
+    test_fasta: data/processed/cv/S2-Test.fasta
+    inner_threshold: 0.602500
+    params:
+      lr: 5.0e-5
+      proj_dim: 256
+      lambda_triplet: 0.7
+      triplet_margin: 0.5
+      n_epochs: 250
+  - train_fasta: data/processed/cv/S3-Train-Sub.fasta
+    val_fasta: data/processed/cv/S3-Val-Sub.fasta
+    test_fasta: data/processed/cv/S3-Test.fasta
+    inner_threshold: 0.345123
+    params:
+      lr: 1.0e-4
+      proj_dim: 256
+      lambda_triplet: 0.5
+      triplet_margin: 1.0
+      n_epochs: 620
+  - train_fasta: data/processed/cv/S4-Train-Sub.fasta
+    val_fasta: data/processed/cv/S4-Val-Sub.fasta
+    test_fasta: data/processed/cv/S4-Test.fasta
+    inner_threshold: 0.617779
+    params:
+      lr: 3.0e-5
+      proj_dim: 256
+      lambda_triplet: 0.5
+      triplet_margin: 1.0
+      n_epochs: 250
+  - train_fasta: data/processed/cv/S5-Train-Sub.fasta
+    val_fasta: data/processed/cv/S5-Val-Sub.fasta
+    test_fasta: data/processed/cv/S5-Test.fasta
+    inner_threshold: 0.597929
+    params:
+      lr: 5.0e-5
+      proj_dim: 128
+      lambda_triplet: 0.5
+      triplet_margin: 0.5
+      n_epochs: 350
+
+output:
+  base_dir: experiments/metric_learning/runs/outer_eval_esm2_650m_fold_indep

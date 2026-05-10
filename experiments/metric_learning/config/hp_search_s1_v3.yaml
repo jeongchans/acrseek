@@ -1,0 +1,33 @@
+input:
+  embeddings_pt: data/processed/embeddings/esm2_650m/embeddings.pt
+  folds:
+    - { train_fasta: data/processed/cv/S1-Train-Sub.fasta, val_fasta: data/processed/cv/S1-Val-Sub.fasta }
+    - { train_fasta: data/processed/cv/S2-Train-Sub.fasta, val_fasta: data/processed/cv/S2-Val-Sub.fasta }
+    - { train_fasta: data/processed/cv/S3-Train-Sub.fasta, val_fasta: data/processed/cv/S3-Val-Sub.fasta }
+    - { train_fasta: data/processed/cv/S4-Train-Sub.fasta, val_fasta: data/processed/cv/S4-Val-Sub.fasta }
+    - { train_fasta: data/processed/cv/S5-Train-Sub.fasta, val_fasta: data/processed/cv/S5-Val-Sub.fasta }
+
+search:
+  lr: [3.0e-5]
+  proj_dim: [64, 128, 256]
+  lambda_triplet: [0.3, 0.5, 0.7]
+  triplet_margin: [0.5, 1.0]
+  smoothing_window: 5
+
+fixed_params:
+  seed: 42
+  device: cuda
+  input_dim: 1280
+  weight_decay: 1.0e-4
+  focal_gamma: 2.0
+  focal_alpha: 0.25
+  kappa_init: 5.0
+  c_init: 1.0
+  offline_top_k_multiplier: 10
+  batch_pos: 32
+  batch_neg: 32
+  n_epochs: 1000
+  val_every: 10
+
+output:
+  base_dir: experiments/metric_learning/runs/hp_search_s1_v3

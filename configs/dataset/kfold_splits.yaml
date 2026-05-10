@@ -1,0 +1,15 @@
+input:
+  positive_fasta: data/processed/stage2/P40.fasta
+  negative_fasta: data/processed/stage2/N40.fasta
+  metadata_csv: data/raw/anticrisprdb/dataset1.csv
+
+output:
+  splits_dir: data/processed/splits
+  report_json: data/processed/splits/split_report.json
+  fold_assignments_json: data/processed/splits/fold_assignments.json
+  config_resolved: data/processed/splits/config_resolved.yaml
+  git_commit_hash: data/processed/splits/git_commit_hash.txt
+
+params:
+  n_folds: 5
+  seed: 42

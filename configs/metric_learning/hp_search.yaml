@@ -1,0 +1,16 @@
+n_folds: 5
+
+embeddings:
+  esm2_650m:
+    config: experiments/metric_learning/config/hp_search_esm2_650m.yaml
+    base_dir: experiments/metric_learning/runs/hp_search_esm2_650m
+  esm1b_650m:
+    config: experiments/metric_learning/config/hp_search_esm1b_650m.yaml
+    base_dir: experiments/metric_learning/runs/hp_search_esm1b_650m
+  esm2_3b:
+    config: experiments/metric_learning/config/hp_search_esm2_3b.yaml
+    base_dir: experiments/metric_learning/runs/hp_search_esm2_3b
+
+output:
+  config_resolved: experiments/metric_learning/runs/hp_search_config_resolved.yaml
+  git_commit_hash: experiments/metric_learning/runs/hp_search_git_commit_hash.txt

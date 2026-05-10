@@ -1,0 +1,13 @@
+n_folds: 5
+
+embeddings:
+  ablation_focal_only:
+    config: experiments/metric_learning/config/ablation_loss_focal_only.yaml
+    base_dir: experiments/metric_learning/runs/ablation_loss_focal_only
+  ablation_triplet_only:
+    config: experiments/metric_learning/config/ablation_loss_triplet_only.yaml
+    base_dir: experiments/metric_learning/runs/ablation_loss_triplet_only
+
+output:
+  config_resolved: experiments/metric_learning/runs/ablation_loss_config_resolved.yaml
+  git_commit_hash: experiments/metric_learning/runs/ablation_loss_git_commit_hash.txt

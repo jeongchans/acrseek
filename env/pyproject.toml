@@ -1,0 +1,13 @@
+# Install: uv pip install -r env/pyproject.toml --index-url https://download.pytorch.org/whl/cu130
+[project]
+name = "acrseek-g2-deps"
+version = "0.0.0"
+description = "Pure-Python dependencies managed by uv"
+requires-python = ">=3.12"
+dependencies = [
+    "torch>=2.0",
+    "fair-esm",
+]
+
+[tool.uv]
+index-url = "https://download.pytorch.org/whl/cu130"

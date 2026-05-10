@@ -1,0 +1,12 @@
+input:
+  cv_dir: data/processed/cv
+
+output:
+  balanced_sub_dir: data/processed/cv_balanced_sub
+  report_json: data/processed/cv_balanced_sub/balanced_sub_report.json
+  config_resolved: data/processed/cv_balanced_sub/config_resolved.yaml
+  git_commit_hash: data/processed/cv_balanced_sub/git_commit_hash.txt
+
+params:
+  n_folds: 5
+  seed: 42

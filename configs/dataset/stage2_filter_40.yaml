@@ -1,0 +1,21 @@
+input:
+  positive_filt: data/processed/stage1/P-filt.fasta
+  negative_filt: data/processed/stage1/N-filt.fasta
+
+output:
+  positive_40: data/processed/stage2/P40.fasta
+  negative_40: data/processed/stage2/N40.fasta
+  positive_report_json: data/processed/stage2/P40_report.json
+  negative_report_json: data/processed/stage2/N40_report.json
+  summary_report_json: data/processed/stage2/stage2_filter_report.json
+  config_resolved: data/processed/stage2/config_resolved.yaml
+  git_commit_hash: data/processed/stage2/git_commit_hash.txt
+
+params:
+  cluster:
+    mmseqs_bin: mmseqs
+    min_seq_id: 0.4
+    coverage: 0.8
+    cov_mode: 1
+    threads: 16
+    representative_strategy: longest

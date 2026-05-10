@@ -1,0 +1,19 @@
+n_folds: 5
+
+embeddings:
+  esm2_650m:
+    config: experiments/metric_learning/config/outer_eval_esm2_650m.yaml
+    base_dir: experiments/metric_learning/runs/outer_eval_esm2_650m
+  esm2_3b:
+    config: experiments/metric_learning/config/outer_eval_esm2_3b.yaml
+    base_dir: experiments/metric_learning/runs/outer_eval_esm2_3b
+  esm1b_650m:
+    config: experiments/metric_learning/config/outer_eval_esm1b_650m.yaml
+    base_dir: experiments/metric_learning/runs/outer_eval_esm1b_650m
+  esm2_650m_fold_indep:
+    config: experiments/metric_learning/config/outer_eval_esm2_650m_fold_indep.yaml
+    base_dir: experiments/metric_learning/runs/outer_eval_esm2_650m_fold_indep
+
+output:
+  config_resolved: experiments/metric_learning/runs/outer_eval_config_resolved.yaml
+  git_commit_hash: experiments/metric_learning/runs/outer_eval_git_commit_hash.txt

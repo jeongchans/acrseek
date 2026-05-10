@@ -1,0 +1,40 @@
+input:
+  p_filt: data/processed/stage1/P-filt.fasta
+  pacrispr_neg: data/interim/pacrispr/20201029/training/PaCRISPR_Training_Negative_902.fasta
+  splits_dir: data/processed/splits
+
+output:
+  balanced_dir: data/processed/balanced
+  pacrispr_neg_40: data/processed/balanced/shared/N-PaCRISPR-40.fasta
+  pacrispr_neg_40_report: data/processed/balanced/shared/N-PaCRISPR-40_report.json
+  report_json: data/processed/balanced/balanced_train_report.json
+  config_resolved: data/processed/balanced/config_resolved.yaml
+  git_commit_hash: data/processed/balanced/git_commit_hash.txt
+
+params:
+  n_folds: 5
+  seed: 42
+  mmseqs_bin: mmseqs
+  threads: 16
+  negative:
+    cluster_id: 0.40
+    coverage: 0.8
+    cov_mode: 1
+    leakage_search_id: 0.40
+    leakage_search_coverage: 0.8
+    leakage_search_cov_mode: 1
+  positive:
+    leakage_search_id: 0.90
+    leakage_search_coverage: 0.8
+    leakage_search_cov_mode: 1
+    cluster_id_candidates:
+      - 0.70
+      - 0.75
+      - 0.80
+      - 0.85
+      - 0.90
+      - 0.95
+      - 0.99
+    cluster_coverage: 0.8
+    cluster_cov_mode: 1
+    representative_strategy: longest

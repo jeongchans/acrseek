@@ -1,0 +1,10 @@
+input:
+  splits_dir: data/processed/splits
+
+output:
+  cv_dir: data/processed/cv
+  config_resolved: data/processed/cv/config_resolved.yaml
+  git_commit_hash: data/processed/cv/git_commit_hash.txt
+
+params:
+  n_folds: 5
